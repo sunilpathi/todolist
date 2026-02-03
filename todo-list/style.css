@@ -1,0 +1,199 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+
+  /* Background image */
+  background: 
+    linear-gradient(
+      rgba(15, 32, 39, 0.85),
+      rgba(32, 58, 67, 0.85),
+      rgba(44, 83, 100, 0.85)
+    ),
+    url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  color: #eaeaea;
+}
+
+
+
+h1 {
+  text-align: center;
+  margin: 25px 0;
+  color: #00d4ff;
+  letter-spacing: 1px;
+  animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.todo-form {
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  flex-wrap: wrap;
+  animation: fadeIn 1s ease;
+}
+
+.todo-form input {
+  flex: 1 1 200px;
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background-color: #1e293b;
+  color: #fff;
+}
+
+.todo-form input::placeholder {
+  color: #94a3b8;
+}
+
+.todo-form input:focus {
+  outline: 2px solid #00d4ff;
+}
+
+/* Add Button */
+.todo-form button {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-form button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+}
+
+/* ======================
+   RESPONSIVE TABLE
+====================== */
+.table-responsive-custom {
+  max-width: 900px;
+  margin: 30px auto;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 1s ease;
+}
+
+table tr {
+  transition: background-color 0.2s ease;
+}
+
+table tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #eaeaea;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+
+table td:nth-child(2) {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+
+table td:nth-child(3),
+table td:nth-child(4) {
+  text-align: center;
+}
+
+
+table button:not(.btn) {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+table button:not(.btn):hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(239, 68, 68, 0.5);
+}
+
+
+table .btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #2563eb);
+  border: none;
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+table .btn-primary:hover {
+  box-shadow: 0 6px 15px rgba(13, 110, 253, 0.5);
+}
+
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .todo-form input,
+  .todo-form button {
+    width: 100%;
+  }
+
+  table {
+    min-width: 100%;
+  }
+}
+
+
